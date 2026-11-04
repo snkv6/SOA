@@ -1,0 +1,5 @@
+grpcio==1.85.1
+grpcio-tools==1.85.1
+sqlalchemy[asyncio]==2.1.6
+psycopg[binary]==3.3.6
+redis==8.1.0
