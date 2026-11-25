@@ -1,0 +1,65 @@
+{
+  "uid": "cinema",
+  "title": "Online Cinema",
+  "time": {"from": "now-14d", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Retention по когортам",
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 10},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "format": 1,
+          "rawSql": "SELECT toString(cohort_date) AS cohort, maxIfOrNull(retention, day_number = 0) AS `Day 0`, maxIfOrNull(retention, day_number = 1) AS `Day 1`, maxIfOrNull(retention, day_number = 2) AS `Day 2`, maxIfOrNull(retention, day_number = 3) AS `Day 3`, maxIfOrNull(retention, day_number = 4) AS `Day 4`, maxIfOrNull(retention, day_number = 5) AS `Day 5`, maxIfOrNull(retention, day_number = 6) AS `Day 6`, maxIfOrNull(retention, day_number = 7) AS `Day 7` FROM movie.retention_cohort GROUP BY cohort_date ORDER BY cohort_date"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "color": {"mode": "continuous-BlPu"},
+          "custom": {"cellOptions": {"type": "color-background"}}
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "cohort"},
+            "properties": [{"id": "custom.cellOptions", "value": {"type": "auto"}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "barchart",
+      "title": "DAU",
+      "gridPos": {"x": 0, "y": 10, "w": 12, "h": 8},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "format": 1,
+          "rawSql": "SELECT formatDateTime(metric_date, '%d.%m') AS day, value AS dau FROM movie.daily_metrics WHERE metric_name = 'dau' ORDER BY metric_date"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "barchart",
+      "title": "Конверсия просмотра",
+      "gridPos": {"x": 12, "y": 10, "w": 12, "h": 8},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "format": 1,
+          "rawSql": "SELECT formatDateTime(metric_date, '%d.%m') AS day, value AS conversion FROM movie.daily_metrics WHERE metric_name = 'view_conversion' ORDER BY metric_date"
+        }
+      ],
+      "fieldConfig": {"defaults": {"unit": "percentunit"}, "overrides": []}
+    }
+  ]
+}
