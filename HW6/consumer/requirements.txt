@@ -1,0 +1,5 @@
+confluent-kafka[avro,schemaregistry]==2.16.2
+fastapi==0.159.0
+uvicorn==0.54.0
+cassandra-driver==3.29.3
+prometheus-client==0.26.0

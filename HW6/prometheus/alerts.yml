@@ -1,0 +1,10 @@
+groups:
+  - name: consumer
+    rules:
+      - alert: ConsumerLagHigh
+        expr: sum(consumer_lag) > 20
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "consumer lag is {{ $value }} messages"
